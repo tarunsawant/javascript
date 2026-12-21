@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mousemove</title>
+
+    <style>
+        .box {
+            height: 200px;
+            width: 200px;
+            background-color: yellow;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box"></div>
+
+    <script>
+        let div = document.querySelector(".box");
+
+        window.addEventListener("mousemove", function (details) {
+
+            console.log(details);
+
+            div.style.left = details.clientX + "px";
+            div.style.top = details.clientY + "px";
+
+        });
+    </script>
+
+</body>
+
+</html>
+
+    

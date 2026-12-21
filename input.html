@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Event</title>
+</head>
+<body>
+
+    <input type="text" id="inp" placeholder="Enter your name">
+
+    <script>
+        let inp = document.querySelector("#inp");
+
+        inp.addEventListener("input", function(details) {
+                console.log(details.target.value);
+                
+        });
+    </script>
+
+</body>
+</html>
+ 

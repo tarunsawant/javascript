@@ -1,0 +1,208 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.form-container {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+h2 {
+  color: #222;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #777;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #4f46e5;
+}
+
+input.error-border {
+  border-color: #dc2626;
+}
+
+.error {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 6px;
+  min-height: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3730a3;
+}
+input.error-border {
+    border: 1px solid red;
+}
+
+input.success-border {
+    border: 1px solid green;
+}
+
+    </style>
+</head>
+<body>
+    
+<div class="form-container">
+  <h2>Registration Form</h2>
+  <p>Enter your details below</p>
+
+  <form>
+    <div class="input-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <span class="error" id="nameError"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <span class="error" id="emailError"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number">
+      <span class="error" id="phoneError"></span>
+    </div>
+
+    <button type="submit">Submit</button>
+    <div id="msgdone"></div>
+  </form>
+</div>
+
+
+<script>
+    let form = document.querySelector("form");
+    let name = document.getElementById("name");
+    let phone = document.getElementById("phone");
+    let email = document.getElementById("email");
+
+    let error = document.querySelectorAll(".error");
+    let msgdone = document.getElementById("msgdone");
+
+    form.addEventListener("submit", function(details) {
+
+        details.preventDefault();
+
+        let isValid = true;
+
+        msgdone.textContent = "";
+
+        // Name
+
+        if (name.value.trim().length < 3) {
+            error[0].textContent = "Fill proper name";
+            isValid = false;
+        } else {
+            error[0].textContent = "";
+        }
+
+        // Email
+
+        let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        let emailCheck = emailRegex.test(email.value.trim());
+
+        if (!emailCheck) {
+            error[1].textContent = "Fill proper mail";
+            isValid = false;
+        } else {
+            error[1].textContent = "";
+        }
+
+        // Phone
+
+        let phoneRegex = /^[6-9]\d{9}$/;
+
+let phoneCheck = phoneRegex.test(phone.value);
+        if (!phoneCheck) {
+            error[2].textContent = "Fill proper phone number";
+            isValid = false;
+        } else {
+            error[2].textContent = "";
+        }
+
+        // Success
+
+        if (isValid) {
+            msgdone.textContent = "Form submitted successfully!";
+        }
+         else {
+    msgdone.textContent = "Please fix the errors in the form!";
+}
+        
+
+    });
+
+</script>
+
+
+
+
+</body>
+</html>`
