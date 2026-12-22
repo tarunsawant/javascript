@@ -12,7 +12,14 @@
         let inp = document.querySelector("#inp");
 
         inp.addEventListener("input", function(details) {
-                console.log(details.target.value);
+                console.log(details.data);
+
+                if (details.data === " ") {
+                    console.log("space")
+                    
+                } else {
+                    console.log("")
+                }
                 
         });
     </script>
