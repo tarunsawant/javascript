@@ -102,6 +102,9 @@ input.error-border {
 input.success-border {
     border: 1px solid green;
 }
+.done{
+  margin-top: 10px;
+}
 
     </style>
 </head>
@@ -131,7 +134,7 @@ input.success-border {
     </div>
 
     <button type="submit">Submit</button>
-    <div id="msgdone"></div>
+    <div class="done" id="msgdone"></div>
   </form>
 </div>
 
@@ -195,6 +198,10 @@ let phoneCheck = phoneRegex.test(phone.value);
          else {
     msgdone.textContent = "Please fix the errors in the form!";
 }
+
+setTimeout(function () {
+                    location.reload()
+                }, 1000)
         
 
     });
